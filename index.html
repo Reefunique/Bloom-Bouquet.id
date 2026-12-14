@@ -596,34 +596,38 @@
             </div>
         </div>
 
-        <!-- ADMIN PANEL -->
+<!-- ADMIN PANEL -->
         <div id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-6 space-y-5">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6 mb-6 space-y-5">
                 <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-14 h-14 rounded-2xl bg-gray-900 text-white flex items-center justify-center text-2xl shadow flex-shrink-0">
+                    <div class="flex items-center space-x-3 sm:space-x-4 min-w-0 w-full lg:w-auto">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gray-900 text-white flex items-center justify-center text-xl sm:text-2xl shadow flex-shrink-0">
                             <i class="fa-solid fa-user-shield"></i>
                         </div>
-                        <div>
-                            <h2 class="font-serif text-2xl font-bold text-gray-900">Admin Control Panel</h2>
-                            <p class="text-xs text-gray-500 mt-0.5">Sesi aktif: <strong id="loggedInAdminLabel" class="text-emerald-600">-</strong> &bull; Terhubung ke Database</p>
-                            <!-- PENUNJUK WAKTU REAL-TIME DI HALAMAN ADMIN -->
-                            <div class="mt-2 inline-flex items-center space-x-2 px-3 py-1 rounded-xl bg-gray-900 text-white text-xs font-mono shadow-xs">
-                                <i class="fa-regular fa-clock text-emerald-400"></i>
+                        <div class="min-w-0 flex-1">
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold text-gray-900 truncate">Admin Control Panel</h2>
+                            <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5 truncate">Sesi aktif: <strong id="loggedInAdminLabel" class="text-emerald-600">-</strong> &bull; Terhubung ke Database</p>
+                            <!-- PENUNJUK WAKTU REAL-TIME: SATU BARIS RAPI DI HP & DESKTOP -->
+                            <div class="mt-2 inline-flex items-center space-x-1.5 px-2.5 sm:px-3 py-1 rounded-xl bg-gray-900 text-white text-[10px] sm:text-xs font-mono shadow-xs whitespace-nowrap max-w-full overflow-x-auto no-scrollbar">
+                                <i class="fa-regular fa-clock text-emerald-400 flex-shrink-0"></i>
                                 <span id="adminRealtimeClockText">--:--:-- • --, -- ---- ----</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                        <button type="button" onclick="openChangeCredentialsModal()" class="px-4 sm:px-5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold rounded-xl transition flex items-center space-x-2 cursor-pointer">
-                            <i class="fa-solid fa-key"></i><span>Ubah Kredensial</span>
+                    <!-- TOMBOL AKSI: DI HP HANYA IKON SATU BARIS, DI LAYAR BESAR IKON + TEKS -->
+                    <div class="flex items-center justify-end gap-2 sm:gap-3 w-full lg:w-auto">
+                        <button type="button" onclick="openChangeCredentialsModal()" title="Ubah Kredensial" class="w-10 h-10 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold rounded-xl transition flex items-center justify-center sm:space-x-2 cursor-pointer flex-shrink-0">
+                            <i class="fa-solid fa-key text-sm"></i>
+                            <span class="hidden sm:inline">Ubah Kredensial</span>
                         </button>
-                        <button type="button" onclick="switchView('store')" class="px-4 sm:px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-semibold rounded-xl transition flex items-center space-x-2 cursor-pointer">
-                            <i class="fa-solid fa-arrow-left"></i><span>Mode Toko</span>
+                        <button type="button" onclick="switchView('store')" title="Mode Toko (Beranda)" class="w-10 h-10 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-semibold rounded-xl transition flex items-center justify-center sm:space-x-2 cursor-pointer flex-shrink-0">
+                            <i class="fa-solid fa-house text-sm"></i>
+                            <span class="hidden sm:inline">Mode Toko</span>
                         </button>
-                        <button type="button" onclick="confirmAdminLogout()" class="px-4 sm:px-5 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 text-sm font-semibold rounded-xl transition flex items-center space-x-2 cursor-pointer">
-                            <i class="fa-solid fa-right-from-bracket"></i><span>Keluar Admin</span>
+                        <button type="button" onclick="confirmAdminLogout()" title="Keluar Admin" class="w-10 h-10 sm:w-auto sm:h-auto sm:px-5 sm:py-2.5 bg-red-50 hover:bg-red-100 text-red-600 text-sm font-semibold rounded-xl transition flex items-center justify-center sm:space-x-2 cursor-pointer flex-shrink-0">
+                            <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                            <span class="hidden sm:inline">Keluar Admin</span>
                         </button>
                     </div>
                 </div>
